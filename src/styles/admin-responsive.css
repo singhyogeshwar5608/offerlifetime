@@ -1,0 +1,40 @@
+/* Admin Panel Responsive Styles */
+
+/* Mobile First - Show mobile cards by default */
+[data-mobile-cards="true"] {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+[data-desktop-table="true"] {
+  display: none !important;
+}
+
+/* Desktop - Show tables, hide mobile cards */
+@media (min-width: 768px) {
+  [data-mobile-cards="true"] {
+    display: none !important;
+  }
+  
+  [data-desktop-table="true"] {
+    display: block !important;
+    overflow-x: auto;
+  }
+}
+
+/* Winner Banner Animation */
+@keyframes slideDown {
+  from {
+    transform: translate(-50%, -120%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.5s ease-out forwards;
+}

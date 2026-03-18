@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+             request.auth.token.role == 'admin';
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Anyone can read user profiles (for public display)
+      allow read: if true;
+      
+      // Users can create their own profile during signup
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Users can update their own profile, or any authenticated user can update (for admin operations)
+      allow update: if isAuthenticated();
+      
+      // Only authenticated users can delete
+      allow delete: if isAuthenticated();
+    }
+    
+    // VIP Tokens collection
+    match /vipTokens/{tokenId} {
+      // Anyone can read tokens (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete tokens
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Prize Draws collection
+    match /prizeDraws/{drawId} {
+      // Anyone can read prize draws (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete prize draws
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Winners collection
+    match /winners/{winnerId} {
+      // Anyone can read winners (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete winners
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Products collection
+    match /products/{productId} {
+      // Anyone can read products (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete products
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Inquiries collection
+    match /inquiries/{inquiryId} {
+      // Anyone can create inquiries (contact form)
+      allow create: if true;
+      
+      // Authenticated users can read, update, or delete inquiries
+      allow read, update, delete: if isAuthenticated();
+    }
+    
+    // Settings collection
+    match /settings/{settingId} {
+      // Anyone can read settings (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete settings
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Statistics collection (public stats)
+    match /stats/{statId} {
+      // Anyone can read stats (for public display on homepage)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete stats
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Videos collection
+    match /videos/{videoId} {
+      // Anyone can read videos (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete videos
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Gallery collection
+    match /gallery/{imageId} {
+      // Anyone can read gallery images (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete gallery images
+      allow create, update, delete: if isAuthenticated();
+    }
+    
+    // Donations collection (if exists)
+    match /donations/{donationId} {
+      // Anyone can read donations (for public display)
+      allow read: if true;
+      
+      // Authenticated users can create, update, or delete donations
+      allow create, update, delete: if isAuthenticated();
+    }
+  }
+}

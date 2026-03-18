@@ -1,0 +1,174 @@
+/* ===================================
+   VIDEO SECTION STYLES
+   =================================== */
+.video-section {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+  padding: 4rem 0;
+}
+
+.video-loading {
+  text-align: center;
+  padding: 3rem 0;
+  font-size: 1.125rem;
+  color: #6b7280;
+}
+
+/* Mobile Video Slider */
+.mobile-video-slider {
+  display: block;
+  margin-top: 2rem;
+}
+
+.desktop-video-slider {
+  display: none;
+}
+
+.video-swiper-mobile {
+  padding-bottom: 3rem;
+}
+
+.video-grid-mobile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 15px;
+}
+
+/* Desktop Video Slider */
+@media (min-width: 768px) {
+  .mobile-video-slider {
+    display: none;
+  }
+  
+  .desktop-video-slider {
+    display: block;
+    margin-top: 2rem;
+  }
+  
+  .video-swiper-desktop {
+    padding-bottom: 4rem;
+  }
+}
+
+.video-card {
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 177.78%;
+  background: #000;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.video-player,
+.video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+
+.video-info {
+  padding: 1rem;
+}
+
+.video-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .video-title {
+    font-size: 1.125rem;
+  }
+}
+
+.video-description {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Swiper Navigation Buttons */
+.video-swiper-mobile .swiper-button-next,
+.video-swiper-mobile .swiper-button-prev,
+.video-swiper-desktop .swiper-button-next,
+.video-swiper-desktop .swiper-button-prev {
+  color: #7c3aed;
+  background: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.video-swiper-mobile .swiper-button-next::after,
+.video-swiper-mobile .swiper-button-prev::after,
+.video-swiper-desktop .swiper-button-next::after,
+.video-swiper-desktop .swiper-button-prev::after {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.video-swiper-mobile .swiper-pagination-bullet,
+.video-swiper-desktop .swiper-pagination-bullet {
+  background: #7c3aed;
+  opacity: 0.5;
+}
+
+.video-swiper-mobile .swiper-pagination-bullet-active,
+.video-swiper-desktop .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .video-card {
+    border-radius: 0.75rem;
+  }
+  
+  .video-info {
+    padding: 0.75rem;
+  }
+  
+  .video-title {
+    font-size: 0.875rem;
+  }
+  
+  .video-description {
+    font-size: 0.75rem;
+  }
+
+  .video-swiper-mobile .swiper-button-next,
+  .video-swiper-mobile .swiper-button-prev {
+    width: 24px;
+    height: 24px;
+  }
+
+  .video-swiper-mobile .swiper-button-next::after,
+  .video-swiper-mobile .swiper-button-prev::after {
+    font-size: 12px;
+  }
+}

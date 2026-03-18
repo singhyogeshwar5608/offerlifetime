@@ -1,0 +1,17 @@
+<svg width="500" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f97316;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="500" height="400" fill="url(#grad2)"/>
+  <g transform="translate(250, 200)">
+    <circle cx="0" cy="-30" r="70" fill="rgba(255,255,255,0.2)"/>
+    <rect x="-30" y="-50" width="60" height="50" rx="5" fill="white" opacity="0.9"/>
+    <polygon points="0,-60 -15,-50 15,-50" fill="white" opacity="0.9"/>
+    <circle cx="0" cy="-25" r="8" fill="#fbbf24"/>
+    <text x="0" y="70" font-family="Inter, sans-serif" font-size="32" font-weight="700" fill="white" text-anchor="middle">Gift Money Prizes</text>
+    <text x="0" y="100" font-family="Inter, sans-serif" font-size="18" fill="white" text-anchor="middle" opacity="0.9">Life-changing opportunities</text>
+  </g>
+</svg>

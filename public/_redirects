@@ -1,0 +1,12 @@
+# Netlify Redirects Configuration for React SPA
+# This file handles client-side routing for React applications
+
+# Redirect all routes to index.html for client-side routing
+/*    /index.html   200
+
+# Force HTTPS
+http://offerlifetime.com/*    https://www.offerlifetime.com/:splat    301!
+http://www.offerlifetime.com/*    https://www.offerlifetime.com/:splat    301!
+
+# Redirect non-www to www
+https://offerlifetime.com/*    https://www.offerlifetime.com/:splat    301!
